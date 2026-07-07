@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>给范冰倩的一道选择题 💌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(160deg, #ffe3ec 0%, #ffc4d6 38%, #e6c1f7 72%, #cdd5ff 100%);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100dvh; overflow: hidden; position: relative;
+  padding: 20px;
+}
+/* 柔光光斑 */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(220px 220px at 15% 20%, rgba(255,255,255,.55), transparent 70%),
+    radial-gradient(300px 300px at 85% 15%, rgba(255,182,214,.5), transparent 70%),
+    radial-gradient(260px 260px at 80% 85%, rgba(255,255,255,.4), transparent 70%),
+    radial-gradient(200px 200px at 10% 80%, rgba(214,178,255,.45), transparent 70%);
+}
+#bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.fh {
+  position: absolute; bottom: -8vh;
+  animation: rise linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12%  { opacity: .9; }
+  100% { transform: translateY(-115vh) rotate(var(--r, 20deg)); opacity: 0; }
+}
+.cf {
+  position: fixed; top: -8vh; z-index: 60; pointer-events: none;
+  animation: fall var(--d, 3s) linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(115vh) rotate(var(--r, 240deg)); opacity: 0; }
+}
+.card {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 400px;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(233,84,138,.28);
+  padding: 34px 26px 30px;
+  text-align: center;
+  animation: pop .6s cubic-bezier(.22,1.2,.36,1) both;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(26px) scale(.93); } }
+.card.gone { transition: all .35s ease; opacity: 0; transform: translateY(-18px) scale(.95); }
+.envelope { font-size: 44px; animation: bob 2.4s ease-in-out infinite; display: inline-block; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+h1.name-line { margin-top: 10px; font-size: 15px; color: #a2688a; font-weight: 500; letter-spacing: 1px; }
+.name {
+  display: block; font-size: 42px; font-weight: 800; letter-spacing: 4px; margin-top: 4px;
+  background: linear-gradient(120deg, #ff4d88, #c554ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 6px 24px rgba(255,77,136,.22);
+}
+h2.q { margin-top: 12px; font-size: 22px; color: #59324c; font-weight: 700; }
+.hint { margin-top: 8px; font-size: 12.5px; color: #bb8aa4; letter-spacing: 1px; }
+.options { margin-top: 22px; display: flex; flex-direction: column; gap: 13px; }
+.opt {
+  display: flex; align-items: center; gap: 13px;
+  width: 100%; padding: 14px 16px;
+  border-radius: 16px; border: 2px solid #ffd3e2;
+  background: #fff; cursor: pointer;
+  font-size: 17.5px; font-weight: 600; color: #6b3854;
+  font-family: inherit; touch-action: manipulation;
+  transition: transform .15s ease, box-shadow .15s ease, background .2s, color .2s, border-color .2s;
+}
+.opt .badge {
+  flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ff7ab8, #b86bff);
+  color: #fff; font-size: 15px; font-weight: 700;
+}
+.opt:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(255,105,160,.22); border-color: #ffb0cc; }
+.opt:active { transform: scale(.98); }
+.opt.picked {
+  background: linear-gradient(135deg, #ff5f9e, #c554ff);
+  color: #fff; border-color: transparent; transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(214,51,132,.4);
+}
+.opt.picked .badge { background: #fff; color: #e0489a; }
+.foot { margin-top: 20px; font-size: 11.5px; color: #c9a0b6; letter-spacing: 1px; }
+
+/* ===== 支付成功 ===== */
+#success { display: none; }
+#success.show { display: block; }
+.check { width: 84px; height: 84px; margin: 2px auto 0; display: block; }
+.check-circle {
+  stroke-dasharray: 202; stroke-dashoffset: 202;
+  animation: draw .7s ease-out forwards .1s;
+}
+.check-mark {
+  stroke-dasharray: 60; stroke-dashoffset: 60;
+  animation: draw .45s ease-out forwards .75s;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pay-title { margin-top: 14px; font-size: 26px; font-weight: 800; color: #222; letter-spacing: 2px; }
+.amount { margin-top: 10px; font-size: 38px; font-weight: 800; color: #191919; }
+.amount small { font-size: 13px; font-weight: 500; color: #999; display: block; margin-top: 4px; letter-spacing: 1px; }
+.receipt { margin-top: 20px; text-align: left; }
+.receipt .row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9.5px 2px; border-bottom: 1px dashed #f2d7e2; font-size: 14px;
+}
+.receipt .row:last-child { border-bottom: none; }
+.receipt .k { color: #a99; color: #a596a0; flex: 0 0 auto; }
+.receipt .v { color: #443; color: #4a3542; font-weight: 600; text-align: right; }
+.notice {
+  margin-top: 16px; padding: 13px 14px;
+  background: #fff0f6; border: 1.5px dashed #ff7aa8; border-radius: 14px;
+  color: #d6336c; font-size: 14.5px; font-weight: 700; line-height: 1.65;
+}
+.tiny { margin-top: 14px; font-size: 11.5px; color: #c9a0b6; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<main id="question" class="card">
+  <span class="envelope">💌</span>
+  <h1 class="name-line">致亲爱的<span class="name">范冰倩</span></h1>
+  <h2 class="q">同意做我女朋友吗？</h2>
+  <p class="hint">· 单选题 · 本题没有错误选项 ·</p>
+  <div class="options">
+    <button class="opt" data-opt="A" data-text="同意"><span class="badge">A</span>同意</button>
+    <button class="opt" data-opt="B" data-text="非常同意"><span class="badge">B</span>非常同意</button>
+    <button class="opt" data-opt="C" data-text="非常非常同意"><span class="badge">C</span>非常非常同意</button>
+  </div>
+  <p class="foot">请认真作答，答案将影响一个人的一生 💗</p>
+</main>
+
+<main id="success" class="card">
+  <svg class="check" viewBox="0 0 72 72">
+    <circle class="check-circle" cx="36" cy="36" r="32" fill="none" stroke="#07c160" stroke-width="4"/>
+    <path class="check-mark" d="M22 37 l10 10 l19 -20" fill="none" stroke="#07c160" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1 class="pay-title">支付成功</h1>
+  <div class="amount">¥520.00<small>真心支付 · 免手续费</small></div>
+  <div class="receipt">
+    <div class="row"><span class="k">商品名称</span><span class="v">范冰倩的专属男朋友 ×1</span></div>
+    <div class="row"><span class="k">你的选择</span><span class="v" id="picked-label">—</span></div>
+    <div class="row"><span class="k">有效期限</span><span class="v">一生一世</span></div>
+    <div class="row"><span class="k">订单编号</span><span class="v">FBQ-2026-0520-1314</span></div>
+  </div>
+  <div class="notice">📸 请发送结果截图给用户「早起虫儿被鸟吃」</div>
+  <p class="tiny">本订单终身有效 · 不支持退款退货 💗</p>
+</main>
+
+<script>
+var HEARTS = ['💗','💖','💘','💝','🌸','✨','💕'];
+var bg = document.getElementById('bg');
+
+function rnd(a, b) { return a + Math.random() * (b - a); }
+
+function floatHeart() {
+  var s = document.createElement('span');
+  s.className = 'fh';
+  s.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
+  s.style.left = rnd(0, 96) + 'vw';
+  s.style.fontSize = rnd(14, 30) + 'px';
+  s.style.setProperty('--r', rnd(-40, 40) + 'deg');
+  s.style.animationDuration = rnd(6, 11) + 's';
+  bg.appendChild(s);
+  s.addEventListener('animationend', function () { s.remove(); });
+}
+for (var i = 0; i < 8; i++) setTimeout(floatHeart, i * 350);
+setInterval(floatHeart, 700);
+
+function confetti() {
+  for (var i = 0; i < 56; i++) {
+    (function (i) {
+      setTimeout(function () {
+        var s = document.createElement('span');
+        s.className = 'cf';
+        s.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
+        s.style.left = rnd(0, 96) + 'vw';
+        s.style.fontSize = rnd(16, 34) + 'px';
+        s.style.setProperty('--r', rnd(120, 420) + 'deg');
+        s.style.setProperty('--d', rnd(2.2, 4.2) + 's');
+        document.body.appendChild(s);
+        s.addEventListener('animationend', function () { s.remove(); });
+      }, i * 45);
+    })(i);
+  }
+}
+
+function chime() {
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    var ctx = new Ctx();
+    [[523.25, 0], [659.25, .13], [783.99, .26]].forEach(function (n) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = n[0];
+      o.connect(g); g.connect(ctx.destination);
+      var t = ctx.currentTime + n[1];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(.16, t + .02);
+      g.gain.exponentialRampToValueAtTime(.001, t + .55);
+      o.start(t); o.stop(t + .6);
+    });
+  } catch (e) {}
+}
+
+var answered = false;
+document.querySelectorAll('.opt').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (answered) return;
+    answered = true;
+    btn.classList.add('picked');
+    chime();
+    document.getElementById('picked-label').textContent =
+      btn.dataset.opt + ' · ' + btn.dataset.text;
+    var q = document.getElementById('question');
+    setTimeout(function () {
+      q.classList.add('gone');
+      setTimeout(function () {
+        q.style.display = 'none';
+        document.getElementById('success').classList.add('show');
+        document.title = '支付成功 💗';
+        confetti();
+      }, 360);
+    }, 550);
+  });
+});
+</script>
+</body>
+</html>
